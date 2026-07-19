@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sarah Alharbi — Strategic Executive</title>
+<style>
+/* Nocturne — design-system tokens and component classes. */
+:root {
+  --color-bg: #161826;
+  --color-surface: #232532;
+  --color-text: #e9e9ed;
+  --color-accent: #9184d9;
+  --color-accent-2: #a7a1db;
+  --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
+
+  --color-neutral-100: #f3f5fe;
+  --color-neutral-200: #e4e7f5;
+  --color-neutral-300: #cfd3e5;
+  --color-neutral-400: #b2b6ca;
+  --color-neutral-500: #9397ab;
+  --color-neutral-600: #75798c;
+  --color-neutral-700: #595d6c;
+  --color-neutral-800: #3f424d;
+  --color-neutral-900: #292b31;
+
+  --color-accent-100: #f5f4ff;
+  --color-accent-200: #e7e5fe;
+  --color-accent-300: #d2cefd;
+  --color-accent-400: #b5abfc;
+  --color-accent-500: #968ae0;
+  --color-accent-600: #796cbf;
+  --color-accent-700: #5d5294;
+  --color-accent-800: #423a6a;
+  --color-accent-900: #2b2741;
+
+  --color-accent-2-100: #f5f4ff;
+  --color-accent-2-200: #e7e5fe;
+  --color-accent-2-300: #d2cefd;
+  --color-accent-2-400: #b5afe8;
+  --color-accent-2-500: #9690c9;
+  --color-accent-2-600: #7972a9;
+  --color-accent-2-700: #5c5783;
+  --color-accent-2-800: #423e5d;
+  --color-accent-2-900: #2b293a;
+
+  --color-section: #262a60;
+  --color-section-glow: #353b80;
+  --color-section-ghost: #4c5397;
+
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-heading-weight: 500;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --space-1: 2.8px;
+  --space-2: 5.6px;
+  --space-3: 8.4px;
+  --space-4: 11.2px;
+  --space-6: 16.8px;
+  --space-8: 22.4px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 0 0 1px #3f424d;
+  --shadow-md: 0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,0.55);
+  --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,0.65);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+
+.lighten{mix-blend-mode:lighten;background-color:transparent}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
+}
+h1 { font-size: 42px; }
+h2 { font-size: 32px; }
+h3 { font-size: 25px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h6 { font-size: 13px; }
+h6 { letter-spacing: 0.08em; text-transform: uppercase; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+figcaption {
+  font-size: 11px; margin-top: var(--space-1);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+.hr {
+  height: 1px; border: 0; margin: var(--space-4) 0;
+  background: linear-gradient(to right,
+    transparent, var(--color-divider) 48px,
+    var(--color-divider) calc(100% - 48px), transparent);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 14px; line-height: 1.2; color: var(--color-text);
+  background: transparent; border: 1px solid transparent;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  border-radius: var(--radius-md);
+}
+.btn svg { display: block; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { color: var(--color-accent); border-color: var(--color-accent); }
+.btn-primary:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+.btn-primary:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-icon { width: 36px; height: 36px; padding: 0; }
+.btn-block { width: 100%; margin-top: var(--space-2); }
+
+.tag {
+  display: inline-flex; align-items: center; font-size: 11px;
+  letter-spacing: 0.02em; padding: 3px 10px;
+  border-radius: calc(var(--radius-md) * 0.75);
+}
+.tag-accent { background: var(--color-accent-800); color: var(--color-accent-100); }
+.tag-accent-2 { background: var(--color-accent-2-800); color: var(--color-accent-2-100); }
+.tag-neutral { background: var(--color-neutral-800); color: var(--color-neutral-100); }
+.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
+
+.nav {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: none;
+}
+.nav-brand {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 18px; margin-right: auto;
+}
+.nav a { color: inherit; text-decoration: none; font-size: 14px; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
+</style>
+<style>
+:root {
+  --leading: 28px;
+  --half: 14px;
+  --edge: clamp(20px, 5vw, 72px);
+  --measure: 62ch;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 720px at 82% -160px,
+      color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 60%),
+    radial-gradient(1100px 800px at -10% 100%,
+      color-mix(in srgb, black 30%, transparent), transparent 55%),
+    var(--color-bg);
+  text-wrap: pretty;
+}
+[dir="rtl"] body, [lang="ar"] { font-family: 'IBM Plex Sans Arabic', var(--font-body); }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] .kicker, [dir="rtl"] .stat-num, [dir="rtl"] .f-num {
+  font-family: 'IBM Plex Sans Arabic', var(--font-heading);
+}
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent); backdrop-filter: blur(10px); }
+.nav a { white-space: nowrap; }
+.nav a[aria-current='location'] { color: var(--color-accent); }
+.nav-links { display: flex; gap: var(--space-4); align-items: center; }
+@media (max-width: 860px) { .nav-links a:not(.nav-more) { display: none; } }
+
+.rule { height: 1px; border: 0; margin: 0;
+  background: linear-gradient(to right, transparent, var(--color-divider) 48px calc(100% - 48px), transparent); }
+
+.kicker {
+  position: relative; display: block;
+  font-size: 13px; line-height: var(--half); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--color-accent); font-feature-settings: "tnum" 1;
+  margin: 0 0 calc(var(--leading) - var(--half));
+}
+.kicker::before { content: ""; position: absolute; inset-inline-start: -64px; top: calc(50% - 0.5px);
+  width: 44px; height: 1px; background: var(--color-accent); }
+@media (max-width: 1280px) { .kicker::before { display: none; } }
+
+/* — hero — */
+.hero { padding: calc(3.6 * var(--leading)) 0 calc(2.6 * var(--leading));
+  display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.eyebrow { font-size: 14px; color: var(--color-accent-300); letter-spacing: 0.02em; margin: 0 0 var(--half); }
+.display {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(40px, 5.6vw, 68px);
+  line-height: clamp(45px, 6.2vw, 74px);
+  letter-spacing: -0.015em; margin: 0;
+  margin-inline-start: -0.06em;
+  text-box: trim-both cap alphabetic;
+}
+.title-line { font-size: clamp(16px, 1.8vw, 20px); color: var(--color-text); margin: var(--half) 0 0; max-width: 46ch; }
+.hero .sub { font-size: 16px; line-height: var(--leading); max-width: var(--measure);
+  margin: calc(1.2 * var(--leading) - 1cap) 0 0; color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  text-box: trim-both cap alphabetic; }
+.hero .row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--leading); }
+.contact-row { display: flex; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--half); font-size: 13.5px;
+  color: color-mix(in srgb, var(--color-text) 64%, transparent); }
+.contact-row a { color: inherit; text-decoration: none; }
+.contact-row a:hover { color: var(--color-accent); }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+
+/* — stat band — */
+.stats { background:
+    radial-gradient(900px 420px at 85% -40%,
+      color-mix(in srgb, var(--color-section-glow) 70%, transparent), transparent 64%),
+    var(--color-section);
+  padding: calc(2.2 * var(--leading)) 0; }
+.stats .grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: calc(1.5 * var(--leading)) var(--leading); }
+.stat-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(32px, 3.2vw, 46px); line-height: calc(1.6 * var(--leading));
+  color: var(--color-text); margin: 0; margin-inline-start: -0.055em;
+  text-box: trim-both cap alphabetic; }
+.stat-label { font-size: 13px; line-height: var(--half); letter-spacing: 0.06em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 64%, transparent);
+  margin: var(--half) 0 0; }
+@media (max-width: 720px) { .stats .grid { grid-template-columns: repeat(2, 1fr); justify-content: start; } }
+
+/* — sections — */
+.section { padding: calc(3 * var(--leading)) 0 calc(0.5 * var(--leading)); }
+.section-title { font-size: 30px; margin: 0 0 var(--half); }
+.prose { font-size: 16px; line-height: var(--leading); max-width: var(--measure);
+  color: color-mix(in srgb, var(--color-text) 84%, transparent); margin: 0 0 var(--half); }
+
+.expertise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3);
+  margin-top: var(--half); }
+.expertise-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4);
+  background: var(--color-surface); border-radius: var(--radius-md); font-size: 14.5px; }
+.expertise-item::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); flex: none; }
+
+.achieve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin-top: var(--half); }
+.achieve-card { padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); display: flex; flex-direction: column; gap: var(--space-2); }
+.achieve-card h3 { font-size: 17px; margin: 0; }
+.achieve-card p { font-size: 13.5px; line-height: 1.6; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+
+.timeline { margin-top: var(--half); display: flex; flex-direction: column; }
+.role { display: grid; grid-template-columns: minmax(120px,180px) 1fr; gap: var(--space-4) clamp(24px,4vw,56px);
+  padding: calc(1.3 * var(--leading)) 0; position: relative; }
+.role + .role::before { content: ""; position: absolute; top: 0; inset-inline: 0; height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-neutral-700) 48px calc(100% - 48px), transparent); }
+.role-dates { font-size: 13px; color: var(--color-accent-300); font-feature-settings: "tnum" 1; }
+.role-org { font-size: 19px; margin: 0 0 2px; }
+.role-title { font-size: 14px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 var(--space-2); }
+.role ul { margin: 0; padding-inline-start: 18px; font-size: 14.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 82%, transparent); }
+.role li + li { margin-top: 3px; }
+@media (max-width: 700px) { .role { grid-template-columns: 1fr; } }
+
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); margin-top: var(--half); }
+.edu-card { padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); }
+.edu-card h4 { font-size: 15.5px; margin: 0 0 2px; }
+.edu-card p { font-size: 13px; color: color-mix(in srgb, var(--color-text) 66%, transparent); margin: 0; }
+.cert-list { list-style: none; margin: var(--half) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: var(--space-2) var(--space-4); }
+.cert-list li { font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--color-divider); }
+
+.close { padding: calc(2.6 * var(--leading)) 0 calc(2 * var(--leading)); text-align: center; }
+.close h3 { font-size: 26px; margin: 0; }
+.close .sub { font-size: 15.5px; line-height: var(--leading); color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  margin: calc(var(--leading) - 1cap) auto 0; max-width: var(--measure); }
+.close .row { display: flex; gap: var(--space-3); justify-content: center; margin-top: var(--leading); flex-wrap: wrap; }
+footer { padding: calc(2 * var(--leading)) 0; font-size: 13px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent); text-align: center; }
+
+.lang-btn { font-size: 12.5px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="page-en" dir="ltr" lang="en">
+<nav class="nav">
+  <span class="nav-brand">Sarah Alharbi</span>
+  <div class="nav-links">
+    <a href="#profile">Profile</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a class="nav-more" href="achievements.html">Media &amp; Interviews</a>
+  </div>
+  <button type="button" class="btn btn-secondary lang-btn" data-lang-toggle style="margin-inline-start:auto">العربية</button>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Strategic Partnerships · Executive Decision Support</p>
+      <h1 class="display">Sarah Alharbi</h1>
+      <p class="title-line">Digital Transformation · National Initiatives · Accredited Business Consultant</p>
+      <p class="sub">A strategic executive who combines vision, partnership building, executive advisory capabilities, and ecosystem enablement — with a proven ability to transform initiatives into measurable outcomes and build effective bridges between government and private sectors in support of national priorities and Vision 2030 objectives.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="mailto:Sarahalharbik@gmail.com">Get in touch</a>
+        <a class="btn btn-ghost" href="achievements.html">View media &amp; interviews</a>
+      </div>
+      <div class="contact-row">
+        <span>Saudi Arabia</span>
+        <a href="tel:+966563746467">Phone Number</a>
+        <a href="mailto:Sarahalharbik@gmail.com">Sarahalharbik@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="stats" aria-label="Career impact">
+  <div class="wrap">
+    <div class="grid">
+      <div><p class="stat-num">13+</p><p class="stat-label">Years of experience</p></div>
+      <div><p class="stat-num">800+</p><p class="stat-label">Beneficiaries reached</p></div>
+      <div><p class="stat-num">190+</p><p class="stat-label">Government entities engaged</p></div>
+      <div><p class="stat-num">60%</p><p class="stat-label">Employment rate achieved</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section class="section" id="profile">
+    <span class="kicker">Executive profile</span>
+    <h2 class="section-title">A bridge between government and industry</h2>
+    <p class="prose">A strategic leader with a proven track record in building partnerships, supporting executive decision-making, and enabling national ecosystems. Extensive experience leading strategic initiatives, fostering collaboration between public and private sectors, and transforming ideas into measurable, high-impact programs that contribute to national objectives and Saudi Vision 2030.</p>
+    <p class="prose">With more than 13 years of professional experience across government entities and national priority sectors, Sarah has demonstrated expertise in strategic partnerships, institutional transformation, stakeholder management, workforce development, and executive advisory — working across defense industries, digital transformation, cybersecurity, and human capital development.</p>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="expertise">
+    <span class="kicker">Areas of executive expertise</span>
+    <h2 class="section-title">Where Sarah leads</h2>
+    <div class="expertise-grid">
+      <div class="expertise-item">Strategic Partnerships &amp; Alliances</div>
+      <div class="expertise-item">Executive Decision Support &amp; Analytics</div>
+      <div class="expertise-item">National Initiative Development</div>
+      <div class="expertise-item">Stakeholder &amp; Government Relations Management</div>
+      <div class="expertise-item">Institutional Governance &amp; Spending Efficiency</div>
+      <div class="expertise-item">Digital Transformation &amp; Innovation</div>
+      <div class="expertise-item">Human Capital Development &amp; Localization</div>
+      <div class="expertise-item">Operating Model &amp; Governance Design</div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="achievements">
+    <span class="kicker">Key strategic achievements</span>
+    <h2 class="section-title">Measurable, national-scale impact</h2>
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <h3>National Workforce Development</h3>
+        <p>Led a national employment and localization initiative in the defense sector, serving 800+ beneficiaries and 100 companies — achieving an employment rate exceeding 60%.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>National Partnership Ecosystems</h3>
+        <p>Established and managed strategic partnerships with government entities, global companies, and national institutions supporting cybersecurity and digital transformation programs.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>Executive Decision Enablement</h3>
+        <p>Developed executive dashboards, analytical reports, and strategic insights that supported leadership in shaping policy and making data-driven decisions.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>Government Relations Leadership</h3>
+        <p>Managed relationships with 190+ government entities; represented organizations in joint committees and the Expert Commission at the Council of Ministers.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>Women's Empowerment &amp; Community Leadership</h3>
+        <p>Co-founded one of Saudi Arabia's leading initiatives supporting women's participation in cybersecurity, growing it into a national platform for awareness and capability-building.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>Entrepreneurship &amp; Recognition</h3>
+        <p>Co-founded an e-commerce startup selected among the Top 10 Creative Projects by the Ministry of Communications and Information Technology.</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:var(--leading)">
+      <a class="btn btn-primary" href="achievements.html">See interviews, press &amp; illustrated achievements →</a>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="experience">
+    <span class="kicker">Professional experience</span>
+    <h2 class="section-title">Track record</h2>
+    <div class="timeline">
+      <div class="role">
+        <div class="role-dates">2024 – Present</div>
+        <div>
+          <h3 class="role-org">General Authority for Military Industries (GAMI)</h3>
+          <p class="role-title">Business Intelligence &amp; Executive Decision Support</p>
+          <ul>
+            <li>Supporting strategic sector initiatives through executive analytics and performance dashboards.</li>
+            <li>Developing databases and intelligence products to support executive decision-making.</li>
+            <li>Leading employment and localization initiatives and fostering partnerships across the defense ecosystem.</li>
+            <li>Contributing to operating model development and organizational procedures.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-dates">2023 – 2024</div>
+        <div>
+          <h3 class="role-org">General Authority for Defence Development</h3>
+          <p class="role-title">Budget &amp; Financial Governance Specialist</p>
+          <ul>
+            <li>Supported financial planning and institutional governance initiatives.</li>
+            <li>Prepared executive reports and presentations for senior committees and leadership.</li>
+            <li>Participated in policy reviews and expenditure efficiency initiatives.</li>
+            <li>Contributed to talent acquisition activities and institutional committees.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-dates">2012 – 2023</div>
+        <div>
+          <h3 class="role-org">Ministry of Education</h3>
+          <p class="role-title">Government Relations &amp; Budget Management</p>
+          <ul>
+            <li>Managed government coordination and stakeholder relations with partner entities.</li>
+            <li>Represented the Ministry in governmental and inter-agency committees.</li>
+            <li>Participated in budget preparation and final accounts processes.</li>
+            <li>Developed databases, executive reports, and supported oversight entities.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-dates">2019 – 2023</div>
+        <div>
+          <h3 class="role-org">Small and Medium Enterprises General Authority — Nawafth Monsha'at App</h3>
+          <p class="role-title">Business Development Consultant — Digital &amp; SME Ecosystem</p>
+          <ul>
+            <li>Provided strategic business development and digital consulting to SMEs across e-commerce and digital marketing sectors.</li>
+            <li>Supported entrepreneurs in growth strategies, go-to-market planning, and partner engagement models.</li>
+            <li>Served as an expert consultant at Biban Forum 2023, engaging with startups, ecosystem partners, and stakeholders.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="initiatives">
+    <span class="kicker">National initiatives &amp; thought leadership</span>
+    <h2 class="section-title">Building beyond the day job</h2>
+    <div class="timeline">
+      <div class="role">
+        <div class="role-dates">2018 – 2024</div>
+        <div>
+          <h3 class="role-org">Saudi Women in Cybersecurity Initiative</h3>
+          <p class="role-title">Co-Founder</p>
+          <ul>
+            <li>Established a national platform dedicated to empowering Saudi women in cybersecurity.</li>
+            <li>Built strategic partnerships with the Saudi Federation for Cybersecurity, Programming and Drones; Huawei Middle East; Thakaa Center; and the Ataa Digital Initiative.</li>
+            <li>Represented the initiative in national media, conferences, and specialized programs.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-dates"></div>
+        <div>
+          <h3 class="role-org">E-Commerce Platform</h3>
+          <p class="role-title">Co-Founder</p>
+          <ul>
+            <li>Co-founded an innovative startup selected among the Top 10 Creative Projects by the Ministry of Communications and Information Technology.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="education">
+    <span class="kicker">Education &amp; professional certifications</span>
+    <h2 class="section-title">Credentials</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h4>Bachelor of E-Commerce</h4>
+        <p>Saudi Electronic University · 2019</p>
+      </div>
+    </div>
+    <ul class="cert-list">
+      <li>Project Management Professional (PMP)</li>
+      <li>Accredited Business Consultant (AABC)</li>
+      <li>Accredited Budget Specialist — Ministry of Finance</li>
+      <li>Digital Transformation Strategy Program</li>
+      <li>Artificial Intelligence Program</li>
+      <li>Sustainable Investing — Harvard Business School</li>
+    </ul>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="memberships">
+    <span class="kicker">Memberships &amp; representation</span>
+    <h2 class="section-title">Standing &amp; voice</h2>
+    <p class="prose">Representative of government entities in joint committees and the Expert Commission of the Council of Ministers. Official spokesperson for national initiatives and specialized programs. Active contributor to national initiatives and high-impact development programs.</p>
+  </section>
+
+  <section class="close" id="contact">
+    <h3>Let's build the next initiative together</h3>
+    <p class="sub">Open to strategic partnerships, advisory engagements, and speaking on national workforce and digital transformation initiatives.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="mailto:Sarahalharbik@gmail.com">Sarahalharbik@gmail.com</a>
+      <a class="btn btn-secondary" href="tel:+966563746467">+966 56 374 6467</a>
+    </div>
+  </section>
+
+  <footer>Sarah Alharbi — Strategic Partnerships &amp; Executive Decision Support</footer>
+</div>
+</div>
+
+<div id="page-ar" dir="rtl" lang="ar" hidden>
+<nav class="nav">
+  <span class="nav-brand">سارة الحربي</span>
+  <div class="nav-links">
+    <a href="#profile-ar">نبذة</a>
+    <a href="#expertise-ar">مجالات التميز</a>
+    <a href="#achievements-ar">الإنجازات</a>
+    <a href="#experience-ar">الخبرات</a>
+    <a href="#education-ar">المؤهلات</a>
+    <a class="nav-more" href="achievements.html">الإعلام والمقابلات</a>
+  </div>
+  <button type="button" class="btn btn-secondary lang-btn" data-lang-toggle style="margin-inline-start:auto">English</button>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">الشراكات الاستراتيجية · دعم القرار التنفيذي</p>
+      <h1 class="display" style="font-size: 45px">سارة الحربي</h1>
+      <p class="title-line">التحول الرقمي · المبادرات الوطنية · مستشار أعمال معتمد</p>
+      <p class="sub">قيادية تجمع بين الرؤية الاستراتيجية، وبناء الشراكات، ودعم القرار، وتمكين المنظومات الوطنية، مع قدرة مثبتة على تحويل المبادرات والأفكار إلى برامج ذات أثر قابل للقياس، وبناء جسور التعاون بين القطاع الحكومي والخاص بما يدعم تحقيق المستهدفات الوطنية.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="mailto:Sarahalharbik@gmail.com">تواصل معي</a>
+        <a class="btn btn-ghost" href="achievements.html">مشاهدة الإعلام والمقابلات</a>
+      </div>
+      <div class="contact-row">
+        <span>المملكة العربية السعودية</span>
+        <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+          <a href="tel:+966563746467" style="text-align: right">رقم التواصل</a>
+        </div>
+        <a href="mailto:Sarahalharbik@gmail.com">Sarahalharbik@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="stats" aria-label="الأثر المهني">
+  <div class="wrap">
+    <div class="grid">
+      <div><p class="stat-num">+13</p><p class="stat-label">سنة خبرة</p></div>
+      <div><p class="stat-num">+800</p><p class="stat-label">مستفيد</p></div>
+      <div><p class="stat-num">+190</p><p class="stat-label">جهة حكومية</p></div>
+      <div><p class="stat-num">٪60</p><p class="stat-label">نسبة التوظيف المحققة</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section class="section" id="profile-ar">
+    <span class="kicker">الملخص التنفيذي</span>
+    <h2 class="section-title">جسر بين الحكومة والقطاع الخاص</h2>
+    <p class="prose">قيادية متخصصة في الشراكات الاستراتيجية ودعم القرار والتحول المؤسسي، تمتلك خبرة تتجاوز ثلاثة عشر عاماً في القطاع الحكومي والمنظومات الوطنية ذات الأولوية، مع سجل مهني في قيادة المبادرات الاستراتيجية، وبناء منظومات الشراكات، وتمكين الكفاءات الوطنية، ودعم القيادات التنفيذية بالمعلومات والتحليلات اللازمة لصناعة القرار.</p>
+    <p class="prose">تمتلك خبرة واسعة في العمل مع الجهات الحكومية والقطاع الخاص والمنظمات الوطنية، وإدارة المبادرات متعددة الأطراف، ومواءمة البرامج والمشاريع مع مستهدفات رؤية المملكة 2030، خصوصاً في مجالات الصناعات العسكرية، التحول الرقمي، وتنمية القدرات البشرية، وتطوير الأعمال.</p>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="expertise-ar">
+    <span class="kicker">مجالات التميز</span>
+    <h2 class="section-title">مجالات القيادة</h2>
+    <div class="expertise-grid">
+      <div class="expertise-item">الشراكات والتحالفات الاستراتيجية</div>
+      <div class="expertise-item">دعم القرار والتحليلات التنفيذية</div>
+      <div class="expertise-item">تطوير المبادرات الوطنية</div>
+      <div class="expertise-item">إدارة أصحاب المصلحة والعلاقات الحكومية</div>
+      <div class="expertise-item">الحوكمة المؤسسية وكفاءة الإنفاق</div>
+      <div class="expertise-item">التحول الرقمي والابتكار</div>
+      <div class="expertise-item">تنمية رأس المال البشري والتوطين</div>
+      <div class="expertise-item">بناء النماذج التشغيلية والحوكمة</div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="achievements-ar">
+    <span class="kicker">أبرز الإنجازات الاستراتيجية</span>
+    <h2 class="section-title">أثر وطني قابل للقياس</h2>
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <h3>قيادة مبادرات التوظيف الوطنية</h3>
+        <p>قيادة مبادرة وطنية للتوظيف والتوطين في قطاع الصناعات العسكرية استهدفت أكثر من 800 مستفيد و100 شركة، بنسبة توظيف بلغت 60٪.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>بناء منظومات شراكات وطنية</h3>
+        <p>تأسيس وإدارة شراكات استراتيجية مع جهات حكومية وشركات عالمية ومؤسسات وطنية لدعم برامج الأمن السيبراني والتحول الرقمي.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>دعم القيادات التنفيذية</h3>
+        <p>تطوير لوحات مؤشرات وتقارير تحليلية ومعلومات تنفيذية دعمت متخذي القرار في رسم التوجهات واتخاذ القرارات المبنية على البيانات.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>إدارة العلاقات الحكومية</h3>
+        <p>إدارة وتنسيق العلاقات مع أكثر من 190 جهة حكومية، وتمثيل الجهات الحكومية في اللجان المشتركة وهيئة الخبراء بمجلس الوزراء.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>تمكين المرأة والقيادة المجتمعية</h3>
+        <p>المشاركة في تأسيس إحدى أبرز المبادرات الوطنية الداعمة لتمكين المرأة في الأمن السيبراني، وتحويلها إلى منصة وطنية للتوعية وبناء القدرات.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>ريادة الأعمال والتقدير</h3>
+        <p>تأسيس مشروع تجارة إلكترونية تم اختياره ضمن أفضل 10 مشاريع إبداعية من وزارة الاتصالات وتقنية المعلومات.</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:var(--leading)">
+      <a class="btn btn-primary" href="achievements.html">مشاهدة المقابلات والشواهد الموثقة ←</a>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="experience-ar">
+    <span class="kicker">الخبرات المهنية</span>
+    <h2 class="section-title">المسيرة المهنية</h2>
+    <div class="timeline">
+      <div class="role">
+        <div class="role-dates">2024 – حتى الآن</div>
+        <div>
+          <h3 class="role-org">الهيئة العامة للصناعات العسكرية (GAMI)</h3>
+          <p class="role-title">دعم القرار وذكاء الأعمال</p>
+          <ul>
+            <li>دعم المبادرات الاستراتيجية للقطاع من خلال التحليلات التنفيذية ولوحات المؤشرات.</li>
+            <li>تطوير قواعد البيانات لدعم اتخاذ القرار.</li>
+            <li>قيادة مبادرات التوظيف والتوطين وبناء الشراكات مع شركات القطاع.</li>
+            <li>المساهمة في تطوير النماذج التشغيلية والإجراءات التنظيمية.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-dates">2023 – 2024</div>
+        <div>
+          <h3 class="role-org">الهيئة العامة للتطوير الدفاعي</h3>
+          <p class="role-title">الميزانية والحوكمة المالية</p>
+          <ul>
+            <li>دعم التخطيط المالي والحوكمة المؤسسية.</li>
+            <li>إعداد التقارير والعروض التنفيذية للجان العليا.</li>
+            <li>المشاركة في مراجعة السياسات وكفاءة الإنفاق.</li>
+            <li>المساهمة في استقطاب الكفاءات ودعم اللجان المؤسسية.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-dates">2012 – 2023</div>
+        <div>
+          <h3 class="role-org">وزارة التعليم</h3>
+          <p class="role-title">العلاقات الحكومية والميزانية</p>
+          <ul>
+            <li>إدارة ملفات التنسيق والعلاقات الحكومية مع الجهات الشريكة.</li>
+            <li>تمثيل الوزارة في اللجان الحكومية والمشتركة.</li>
+            <li>المشاركة في إعداد الميزانيات والحسابات الختامية.</li>
+            <li>تطوير قواعد البيانات والتقارير التنفيذية ودعم الجهات الرقابية.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-dates">2019 – 2023</div>
+        <div>
+          <h3 class="role-org">الهيئة العامة للمشاريع الصغيرة والمتوسطة — تطبيق نوافذ منشآت</h3>
+          <p class="role-title">مستشار تطوير أعمال</p>
+          <ul>
+            <li>تقديم استشارات استراتيجية في تطوير الأعمال والتحول الرقمي للشركات الصغيرة والمتوسطة في قطاعي التجارة الإلكترونية والتسويق الرقمي.</li>
+            <li>دعم رواد الأعمال في استراتيجيات النمو، وخطط دخول السوق، ونماذج إشراك الشركاء.</li>
+            <li>العمل كمستشار خبير في منتدى بيبان 2023، والتفاعل مع الشركات الناشئة وشركاء النظام.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="initiatives-ar">
+    <span class="kicker">المبادرات الوطنية والقيادة الفكرية</span>
+    <h2 class="section-title">أثر يتجاوز الدور الوظيفي</h2>
+    <div class="timeline">
+      <div class="role">
+        <div class="role-dates">2018 – 2024</div>
+        <div>
+          <h3 class="role-org">مبادرة سعوديات في الأمن السيبراني</h3>
+          <p class="role-title">شريك مؤسس</p>
+          <ul>
+            <li>تأسيس منصة وطنية تهدف إلى تمكين المرأة السعودية في الأمن السيبراني.</li>
+            <li>بناء شراكات استراتيجية مع الاتحاد السعودي للأمن السيبراني والبرمجة والدرونز، وHuawei Middle East، ومركز ذكاء، ومبادرة العطاء الرقمي.</li>
+            <li>تمثيل المبادرة في وسائل الإعلام الوطنية والمؤتمرات والبرامج المتخصصة.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-dates"></div>
+        <div>
+          <h3 class="role-org">منصة تجارة إلكترونية</h3>
+          <p class="role-title">شريك مؤسس</p>
+          <ul>
+            <li>تأسيس مشروع ريادي تم اختياره ضمن أفضل 10 مشاريع إبداعية من وزارة الاتصالات وتقنية المعلومات.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="education-ar">
+    <span class="kicker">المؤهلات والشهادات</span>
+    <h2 class="section-title">المؤهلات</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h4>بكالوريوس التجارة الإلكترونية</h4>
+        <p>الجامعة السعودية الإلكترونية · 2019</p>
+      </div>
+    </div>
+    <ul class="cert-list">
+      <li>Project Management Professional (PMP)</li>
+      <li>Accredited Business Consultant (AABC)</li>
+      <li>Accredited Budget Specialist – Ministry of Finance</li>
+      <li>Digital Transformation Strategy</li>
+      <li>Artificial Intelligence Program</li>
+      <li>Advanced Negotiation Skills</li>
+    </ul>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="memberships-ar">
+    <span class="kicker">العضويات والتمثيل</span>
+    <h2 class="section-title">التمثيل المؤسسي</h2>
+    <p class="prose">تمثيل جهات حكومية في اللجان المشتركة وهيئة الخبراء بمجلس الوزراء. متحدث رسمي في مبادرات وطنية متخصصة. مشاركة فعالة في المبادرات الوطنية والبرامج ذات الأثر.</p>
+  </section>
+
+  <section class="close" id="contact-ar">
+    <h3>لنبنِ المبادرة القادمة معاً</h3>
+    <p class="sub">مرحّب بالشراكات الاستراتيجية، والاستشارات، والمشاركة في الفعاليات المتعلقة بالتوطين والتحول الرقمي.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="mailto:Sarahalharbik@gmail.com">Sarahalharbik@gmail.com</a>
+      <a class="btn btn-secondary" href="tel:+966563746467">+966 56 374 6467</a>
+    </div>
+  </section>
+
+  <footer>سارة الحربي — الشراكات الاستراتيجية ودعم القرار التنفيذي</footer>
+</div>
+</div>
+
+<script>
+(function(){
+  var en = document.getElementById('page-en');
+  var ar = document.getElementById('page-ar');
+  function setLang(lang) {
+    var showAr = lang === 'ar';
+    ar.hidden = !showAr;
+    en.hidden = showAr;
+    document.documentElement.setAttribute('lang', showAr ? 'ar' : 'en');
+    document.documentElement.setAttribute('dir', showAr ? 'rtl' : 'ltr');
+    try { localStorage.setItem('sarah-lang', lang); } catch(e) {}
+  }
+  document.querySelectorAll('[data-lang-toggle]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setLang(en.hidden ? 'en' : 'ar');
+    });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('sarah-lang'); } catch(e) {}
+  if (saved === 'ar') setLang('ar');
+})();
+</script>
+</body>
+</html>

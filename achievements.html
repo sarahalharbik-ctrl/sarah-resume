@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sarah Alharbi — Media, Interviews &amp; Achievements</title>
+<style>
+/* Nocturne — design-system tokens and component classes. */
+:root {
+  --color-bg: #161826;
+  --color-surface: #232532;
+  --color-text: #e9e9ed;
+  --color-accent: #9184d9;
+  --color-accent-2: #a7a1db;
+  --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
+
+  --color-neutral-100: #f3f5fe;
+  --color-neutral-200: #e4e7f5;
+  --color-neutral-300: #cfd3e5;
+  --color-neutral-400: #b2b6ca;
+  --color-neutral-500: #9397ab;
+  --color-neutral-600: #75798c;
+  --color-neutral-700: #595d6c;
+  --color-neutral-800: #3f424d;
+  --color-neutral-900: #292b31;
+
+  --color-accent-100: #f5f4ff;
+  --color-accent-200: #e7e5fe;
+  --color-accent-300: #d2cefd;
+  --color-accent-400: #b5abfc;
+  --color-accent-500: #968ae0;
+  --color-accent-600: #796cbf;
+  --color-accent-700: #5d5294;
+  --color-accent-800: #423a6a;
+  --color-accent-900: #2b2741;
+
+  --color-accent-2-100: #f5f4ff;
+  --color-accent-2-200: #e7e5fe;
+  --color-accent-2-300: #d2cefd;
+  --color-accent-2-400: #b5afe8;
+  --color-accent-2-500: #9690c9;
+  --color-accent-2-600: #7972a9;
+  --color-accent-2-700: #5c5783;
+  --color-accent-2-800: #423e5d;
+  --color-accent-2-900: #2b293a;
+
+  --color-section: #262a60;
+  --color-section-glow: #353b80;
+  --color-section-ghost: #4c5397;
+
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-heading-weight: 500;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --space-1: 2.8px;
+  --space-2: 5.6px;
+  --space-3: 8.4px;
+  --space-4: 11.2px;
+  --space-6: 16.8px;
+  --space-8: 22.4px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 0 0 1px #3f424d;
+  --shadow-md: 0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,0.55);
+  --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,0.65);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+
+.lighten{mix-blend-mode:lighten;background-color:transparent}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
+}
+h1 { font-size: 42px; }
+h2 { font-size: 32px; }
+h3 { font-size: 25px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h6 { font-size: 13px; }
+h6 { letter-spacing: 0.08em; text-transform: uppercase; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+figcaption {
+  font-size: 11px; margin-top: var(--space-1);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+.hr {
+  height: 1px; border: 0; margin: var(--space-4) 0;
+  background: linear-gradient(to right,
+    transparent, var(--color-divider) 48px,
+    var(--color-divider) calc(100% - 48px), transparent);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 14px; line-height: 1.2; color: var(--color-text);
+  background: transparent; border: 1px solid transparent;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  border-radius: var(--radius-md);
+}
+.btn svg { display: block; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { color: var(--color-accent); border-color: var(--color-accent); }
+.btn-primary:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+.btn-primary:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-icon { width: 36px; height: 36px; padding: 0; }
+.btn-block { width: 100%; margin-top: var(--space-2); }
+
+.tag {
+  display: inline-flex; align-items: center; font-size: 11px;
+  letter-spacing: 0.02em; padding: 3px 10px;
+  border-radius: calc(var(--radius-md) * 0.75);
+}
+.tag-accent { background: var(--color-accent-800); color: var(--color-accent-100); }
+.tag-accent-2 { background: var(--color-accent-2-800); color: var(--color-accent-2-100); }
+.tag-neutral { background: var(--color-neutral-800); color: var(--color-neutral-100); }
+.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
+
+.nav {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: none;
+}
+.nav-brand {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 18px; margin-right: auto;
+}
+.nav a { color: inherit; text-decoration: none; font-size: 14px; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
+</style>
+<style>
+:root { --leading: 28px; --half: 14px; --edge: clamp(20px, 5vw, 72px); --measure: 62ch; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 720px at 82% -160px, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 60%),
+    radial-gradient(1100px 800px at -10% 100%, color-mix(in srgb, black 30%, transparent), transparent 55%),
+    var(--color-bg);
+  text-wrap: pretty;
+}
+[dir="rtl"] body, [lang="ar"] { font-family: 'IBM Plex Sans Arabic', var(--font-body); }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] .kicker, [dir="rtl"] .stat-num {
+  font-family: 'IBM Plex Sans Arabic', var(--font-heading);
+}
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent); backdrop-filter: blur(10px); }
+.nav-links { display: flex; gap: var(--space-4); align-items: center; }
+.rule { height: 1px; border: 0; margin: 0;
+  background: linear-gradient(to right, transparent, var(--color-divider) 48px calc(100% - 48px), transparent); }
+.kicker { position: relative; display: block; font-size: 13px; line-height: var(--half); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--color-accent); font-feature-settings: "tnum" 1; margin: 0 0 calc(var(--leading) - var(--half)); }
+.kicker::before { content: ""; position: absolute; inset-inline-start: -64px; top: calc(50% - 0.5px); width: 44px; height: 1px; background: var(--color-accent); }
+@media (max-width: 1280px) { .kicker::before { display: none; } }
+
+.hero { padding: calc(2.6 * var(--leading)) 0 calc(1.6 * var(--leading)); }
+.display { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(34px, 4.6vw, 52px); line-height: 1.12; letter-spacing: -0.015em; margin: 0;
+  text-box: trim-both cap alphabetic; }
+.hero .sub { font-size: 16px; line-height: var(--leading); max-width: var(--measure);
+  margin: calc(1.1 * var(--leading) - 1cap) 0 0; color: color-mix(in srgb, var(--color-text) 82%, transparent); }
+
+.section { padding: calc(2.4 * var(--leading)) 0 calc(0.5 * var(--leading)); }
+.section-title { font-size: 26px; margin: 0 0 var(--half); }
+
+.impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin-top: var(--half); }
+.impact-card { padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-lg); position: relative; overflow: hidden; }
+.impact-card::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 3px; background: var(--color-accent); }
+.impact-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 40px; margin: 0; color: var(--color-text); }
+.impact-label { font-size: 13px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 6px 0 0; }
+.impact-desc { font-size: 13px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 68%, transparent); margin: var(--space-2) 0 0; }
+
+.media-block { margin-top: calc(1.6 * var(--leading)); }
+.media-head { display: flex; gap: var(--space-4); align-items: center; margin-bottom: var(--half); flex-wrap: wrap; }
+.media-head h3 { font-size: 21px; margin: 0; }
+.media-grid { display: block; }
+.link-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.link-list a { display: flex; align-items: center; gap: var(--space-2); font-size: 14.5px; color: var(--color-text);
+  text-decoration: none; padding: var(--space-2) var(--space-3); background: var(--color-surface); border-radius: var(--radius-sm); }
+.link-list a:hover { color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.link-list a::after { content: "↗"; margin-inline-start: auto; color: var(--color-accent); font-size: 13px; flex: none; }
+
+footer { padding: calc(2 * var(--leading)) 0; font-size: 13px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent); text-align: center; }
+.lang-btn { font-size: 12.5px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="page-en" dir="ltr" lang="en">
+<nav class="nav">
+  <span class="nav-brand">Sarah Alharbi</span>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="#impact">Impact</a>
+    <a href="#cyber">Women in Cybersecurity</a>
+    <a href="#cables">E-Commerce Venture</a>
+  </div>
+  <button type="button" class="btn btn-secondary lang-btn" data-lang-toggle style="margin-inline-start:auto">العربية</button>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="kicker">Media &amp; interviews</span>
+    <h1 class="display">Achievements, illustrated</h1>
+    <p class="sub">Press coverage, interviews, and the numbers behind Sarah's national initiatives — documented across broadcast, print and government channels.</p>
+  </section>
+
+  <section class="section" id="impact">
+    <span class="kicker">Impact in numbers</span>
+    <h2 class="section-title">Illustrated achievements</h2>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <p class="impact-num">800+</p>
+        <p class="impact-label">Beneficiaries reached</p>
+        <p class="impact-desc">National employment and localization initiative across the defense sector.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-num">100</p>
+        <p class="impact-label">Companies engaged</p>
+        <p class="impact-desc">Aligning industry hiring needs with national talent capabilities.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-num">60%</p>
+        <p class="impact-label">Employment rate achieved</p>
+        <p class="impact-desc">Measured outcome of the national workforce development initiative.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-num">190+</p>
+        <p class="impact-label">Government entities</p>
+        <p class="impact-desc">Coordinated relationships and joint-committee representation.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section media-block" id="cyber">
+    <div class="media-head">
+      <h3>Saudi Women in Cybersecurity Initiative — Co-Founder</h3>
+      <span class="tag tag-accent">2018 – 2024</span>
+    </div>
+    <div class="media-grid">
+      <ul class="link-list">
+        <li><a href="https://www.youtube.com/watch?v=teAFXnQhHyk" target="_blank" rel="noopener">Television interview — YouTube</a></li>
+        <li><a href="https://www.youtube.com/watch?v=WI0nUi70iJ0&t=7s" target="_blank" rel="noopener">Broadcast segment — YouTube</a></li>
+        <li><a href="https://www.youtube.com/channel/UC0PDzBRGtnkpvA4aHRIA_nw" target="_blank" rel="noopener">Initiative channel — YouTube</a></li>
+        <li><a href="https://www.tech-mag.net/%d8%b3%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8%d9%8a-%d9%81%d9%8a-%d8%ad%d9%88%d8%a7%d8%b1%d9%87%d8%a7-%d8%a5%d9%84%d9%89-%d8%b9%d8%a7%d9%84%d9%85-%d8%a7%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84/" target="_blank" rel="noopener">Feature interview — Tech-Mag</a></li>
+        <li><a href="https://twitter.com/saudiatv/status/1261771286537138178?s=21" target="_blank" rel="noopener">Saudi TV — coverage on X</a></li>
+        <li><a href="https://www.eyeofriyadh.com/ar/news/details/saudi-cybersecurity-organization-launches-ramadan-cyber-nights-program-in-cooperation-with-huawei" target="_blank" rel="noopener">Eye of Riyadh — Ramadan Cyber Nights, with Huawei</a></li>
+        <li><a href="https://www.spa.gov.sa/2044467" target="_blank" rel="noopener">Saudi Press Agency (SPA) — official coverage</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section media-block" id="cables">
+    <div class="media-head">
+      <h3>E-Commerce Platform — Co-Founder</h3>
+      <span class="tag tag-accent-2">Top 10 Creative Projects, MCIT</span>
+    </div>
+    <div class="media-grid">
+      <ul class="link-list">
+        <li><a href="https://twitter.com/mcitgovsa/status/1292143538436583425?s=12" target="_blank" rel="noopener">Ministry of Communications &amp; IT — announcement on X</a></li>
+        <li><a href="https://twitter.com/McitGovSa/status/1293580682162249730" target="_blank" rel="noopener">Ministry of Communications &amp; IT — follow-up on X</a></li>
+        <li><a href="https://entrepreneuralarabiya.com/2020/09/07/30593/" target="_blank" rel="noopener">Entrepreneur Arabiya — feature article</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer><a href="index.html" style="color:inherit;text-decoration:none">← Back to Sarah Alharbi's profile</a></footer>
+</div>
+</div>
+
+<div id="page-ar" dir="rtl" lang="ar" hidden>
+<nav class="nav">
+  <span class="nav-brand">سارة الحربي</span>
+  <div class="nav-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="#impact-ar">الأثر</a>
+    <a href="#cyber-ar">سعوديات في الأمن السيبراني</a>
+    <a href="#cables-ar">مشروع التجارة الإلكترونية</a>
+  </div>
+  <button type="button" class="btn btn-secondary lang-btn" data-lang-toggle style="margin-inline-start:auto">English</button>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="kicker">الإعلام والمقابلات</span>
+    <h1 class="display">الإنجازات موثّقة بالصور والشواهد</h1>
+    <p class="sub">تغطيات إعلامية ومقابلات وأرقام الأثر لمبادرات سارة الوطنية، موثقة عبر قنوات البث والصحافة والجهات الحكومية.</p>
+  </section>
+
+  <section class="section" id="impact-ar">
+    <span class="kicker">الأثر بالأرقام</span>
+    <h2 class="section-title">إنجازات موثقة</h2>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <p class="impact-num">+800</p>
+        <p class="impact-label">مستفيد</p>
+        <p class="impact-desc">مبادرة وطنية للتوظيف والتوطين في قطاع الصناعات العسكرية.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-num">100</p>
+        <p class="impact-label">شركة مشاركة</p>
+        <p class="impact-desc">مواءمة احتياجات القطاع مع الكفاءات الوطنية.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-num">٪60</p>
+        <p class="impact-label">نسبة التوظيف المحققة</p>
+        <p class="impact-desc">الأثر المقاس لمبادرة تنمية القوى العاملة الوطنية.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-num">+190</p>
+        <p class="impact-label">جهة حكومية</p>
+        <p class="impact-desc">تنسيق العلاقات والتمثيل في اللجان المشتركة.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section media-block" id="cyber-ar">
+    <div class="media-head">
+      <h3>مبادرة سعوديات في الأمن السيبراني — شريك مؤسس</h3>
+      <span class="tag tag-accent">2018 – 2024</span>
+    </div>
+    <div class="media-grid">
+      <ul class="link-list">
+        <li><a href="https://www.youtube.com/watch?v=teAFXnQhHyk" target="_blank" rel="noopener">مقابلة تلفزيونية — يوتيوب</a></li>
+        <li><a href="https://www.youtube.com/watch?v=WI0nUi70iJ0&t=7s" target="_blank" rel="noopener">فقرة إعلامية — يوتيوب</a></li>
+        <li><a href="https://www.youtube.com/channel/UC0PDzBRGtnkpvA4aHRIA_nw" target="_blank" rel="noopener">قناة المبادرة — يوتيوب</a></li>
+        <li><a href="https://www.tech-mag.net/سارة-الحربي-ليالي-رمضانية-سيبرانية-و/" target="_blank" rel="noopener">مقابلة موسعة — Tech-Mag</a></li>
+        <li><a href="https://twitter.com/saudiatv/status/1261771286537138178?s=21" target="_blank" rel="noopener">تلفزيون السعودية — تغطية على X</a></li>
+        <li><a href="https://www.eyeofriyadh.com/ar/news/details/saudi-cybersecurity-organization-launches-ramadan-cyber-nights-program-in-cooperation-with-huawei" target="_blank" rel="noopener">Eye of Riyadh — ليالي رمضان السيبرانية بالتعاون مع Huawei</a></li>
+        <li><a href="https://www.spa.gov.sa/2044467" target="_blank" rel="noopener">وكالة الأنباء السعودية (واس) — تغطية رسمية</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section media-block" id="cables-ar">
+    <div class="media-head">
+      <h3>منصة تجارة إلكترونية — شريك مؤسس</h3>
+      <span class="tag tag-accent-2">ضمن أفضل 10 مشاريع إبداعية — وزارة الاتصالات وتقنية المعلومات</span>
+    </div>
+    <div class="media-grid">
+      <ul class="link-list">
+        <li><a href="https://twitter.com/mcitgovsa/status/1292143538436583425?s=12" target="_blank" rel="noopener">وزارة الاتصالات وتقنية المعلومات — إعلان على X</a></li>
+        <li><a href="https://twitter.com/McitGovSa/status/1293580682162249730" target="_blank" rel="noopener">وزارة الاتصالات وتقنية المعلومات — متابعة على X</a></li>
+        <li><a href="https://entrepreneuralarabiya.com/2020/09/07/30593/" target="_blank" rel="noopener">Entrepreneur Arabiya — مقال</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer><a href="index.html" style="color:inherit;text-decoration:none">→ العودة إلى الصفحة الرئيسية</a></footer>
+</div>
+</div>
+
+<script>
+(function(){
+  var en = document.getElementById('page-en');
+  var ar = document.getElementById('page-ar');
+  function setLang(lang) {
+    var showAr = lang === 'ar';
+    ar.hidden = !showAr;
+    en.hidden = showAr;
+    document.documentElement.setAttribute('lang', showAr ? 'ar' : 'en');
+    document.documentElement.setAttribute('dir', showAr ? 'rtl' : 'ltr');
+    try { localStorage.setItem('sarah-lang', lang); } catch(e) {}
+  }
+  document.querySelectorAll('[data-lang-toggle]').forEach(function(btn){
+    btn.addEventListener('click', function(){ setLang(en.hidden ? 'en' : 'ar'); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('sarah-lang'); } catch(e) {}
+  if (saved === 'ar') setLang('ar');
+})();
+</script>
+</body>
+</html>
